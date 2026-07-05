@@ -139,8 +139,8 @@
       height: clamp(56px, 6vw, 76px);
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8%;
-      padding: 12%;
+      gap: clamp(4px, .55vw, 7px);
+      padding: clamp(8px, .9vw, 10px);
       border-radius: 22%;
       background: linear-gradient(145deg, #172744, #0c1425);
       border: 1px solid rgba(255,255,255,.12);
@@ -153,6 +153,9 @@
       display: block;
       width: 100%;
       height: 100%;
+      aspect-ratio: 1;
+      min-width: 12px;
+      min-height: 12px;
       border-radius: 50%;
       box-shadow: inset 0 2px 4px rgba(255,255,255,.34), inset 0 -4px 8px rgba(0,0,0,.25);
     }
@@ -216,9 +219,24 @@
 
     .config-head {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+    }
+
+    .config-head .brand-mark,
+    .brand-mark.config-logo {
+      width: clamp(56px, 6vw, 76px);
+      height: clamp(56px, 6vw, 76px);
+      min-width: 56px;
+      min-height: 56px;
+      max-width: 76px;
+      max-height: 76px;
+      align-self: center;
+    }
+
+    .brand-mark.config-logo {
+      transform: rotate(-7deg);
     }
 
     .settings-grid {
@@ -412,7 +430,13 @@
       --target-size: min(calc(var(--slot-size) * .58), 88px);
     }
 
-    .board.level-3 .slot-label {
+    .board.level-4 {
+      --slot-size: clamp(98px, 14vh, 128px);
+      --target-size: min(calc(var(--slot-size) * .56), 82px);
+    }
+
+    .board.level-3 .slot-label,
+    .board.level-4 .slot-label {
       font-size: clamp(9px, .75vw, 12px);
       line-height: 1;
     }
@@ -890,6 +914,10 @@
         --slot-size: clamp(102px, 14.8vh, 124px);
         --target-size: min(calc(var(--slot-size) * .54), 78px);
       }
+      .board.level-4 {
+        --slot-size: clamp(88px, 13.2vh, 112px);
+        --target-size: min(calc(var(--slot-size) * .52), 72px);
+      }
     }
   </style>
 </head>
@@ -914,7 +942,7 @@
   <main id="configScreen" class="screen config-screen" aria-labelledby="configTitle">
     <section class="panel config-card">
       <div class="config-head">
-        <div class="brand-mark" aria-hidden="true">
+        <div class="brand-mark config-logo" aria-hidden="true">
           <span class="brand-dot"></span><span class="brand-dot"></span><span class="brand-dot"></span><span class="brand-dot"></span>
         </div>
         <div>
@@ -931,6 +959,7 @@
               <label class="option"><input type="radio" name="difficulty" value="1"><span class="radio"></span><span>Nivel 1 - Muy fácil</span></label>
               <label class="option"><input type="radio" name="difficulty" value="2"><span class="radio"></span><span>Nivel 2 - Fácil</span></label>
               <label class="option"><input type="radio" name="difficulty" value="3"><span class="radio"></span><span>Nivel 3 - Normal</span></label>
+              <label class="option"><input type="radio" name="difficulty" value="4"><span class="radio"></span><span>Nivel 4 - Desafío</span></label>
             </div>
           </fieldset>
 
@@ -1209,6 +1238,9 @@
       }
       if (level === "2") {
         return { rows: 2, cols: 3, colors: COLORS_BASIC, shapes: [SHAPES.circle, SHAPES.square], label: "Nivel 2 - Fácil", onlyColor: false, defaultBelt: "slow" };
+      }
+      if (level === "4") {
+        return { rows: 3, cols: 4, colors: COLORS_EXTENDED, shapes: [SHAPES.circle, SHAPES.square], label: "Nivel 4 - Desafío", onlyColor: false, defaultBelt: "normal" };
       }
       return { rows: 3, cols: 3, colors: COLORS_EXTENDED, shapes: [SHAPES.circle, SHAPES.square], label: "Nivel 3 - Normal", onlyColor: false, defaultBelt: "normal" };
     }
